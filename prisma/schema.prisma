@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PENDING
+  PLACED
+  PACKED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+enum PaymentMethod {
+  ONLINE
+  COD
+}
+enum PaymentStatus {
+  UNPAID
+  PAID
+}
+enum CouponType {
+  PERCENT
+  FLAT
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  category    String
+  price       Int
+  mrp         Int?
+  tag         String?
+  description String
+  details     String[]
+  images      String[]
+  stock       Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Order {
+  id                String        @id @default(cuid())
+  number            String        @unique
+  status            OrderStatus   @default(PENDING)
+  paymentMethod     PaymentMethod
+  paymentStatus     PaymentStatus @default(UNPAID)
+  razorpayOrderId   String?       @unique
+  razorpayPaymentId String?
+  name              String
+  phone             String
+  email             String?
+  address           String
+  city              String
+  state             String
+  pincode           String
+  subtotal          Int
+  discount          Int           @default(0)
+  shipping          Int           @default(0)
+  codFee            Int           @default(0)
+  total             Int
+  couponCode        String?
+  courier           String?
+  trackingId        String?
+  createdAt         DateTime      @default(now())
+  items             OrderItem[]
+  userId            String?
+  user              User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String?
+  name      String
+  price     Int
+  qty       Int
+  image     String?
+}
+
+model Coupon {
+  code     String     @id
+  type     CouponType
+  value    Int
+  minOrder Int        @default(0)
+  active   Boolean    @default(true)
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  orders       Order[]
+}

@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #FAF8F4; --surface: #FFFFFF; --soft: #F0EBE2; --ink: #25231F; --muted: #777168; --line: #E8E2D8;
+  --accent: #8B352B; --accent-hover: #702920; --accent-soft: #F3E6E1; --on-accent: #FFFFFF;
+  --gold: #C99B4A; --gold-soft: #F5EEDC; --gold-ink: #76551E;
+}
+:root.dark {
+  --bg: #191916; --surface: #22221E; --soft: #2B2A24; --ink: #F4F0E8; --muted: #B4AEA1; --line: #3A3932;
+  --accent: #D07862; --accent-hover: #E18A72; --accent-soft: #392720;
+  --gold: #D9B36C; --gold-soft: #39301F; --gold-ink: #E6C98D;
+}
+
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-soft: var(--soft);
+  --color-ink: var(--ink); --color-muted: var(--muted); --color-line: var(--line);
+  --color-accent: var(--accent); --color-accent-soft: var(--accent-soft); --color-on-accent: var(--on-accent);
+  --color-gold: var(--gold); --color-gold-soft: var(--gold-soft); --color-gold-ink: var(--gold-ink);
+  --font-sans: var(--font-mukta), "Mukta", sans-serif;
+  --font-brand: var(--font-yatra), "Yatra One", Georgia, serif;
+}
+
+html { color-scheme: light; scroll-behavior: smooth; }
+html.dark { color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-mukta), "Mukta", sans-serif; font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+/* Yatra One keeps the shop identity; Mukta is a softer, more readable companion. */
+h1, h2, h3 { font-family: var(--font-brand), "Yatra One", Georgia, serif; font-weight: 400; letter-spacing: 0; line-height: 1.22; }
+h4 { font-weight: 600; }
+b, strong, th { font-weight: 600; }
+button { font-family: var(--font-mukta), "Mukta", sans-serif; font-weight: 600; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px;
+  padding: .8rem 1.55rem; font-size: .92rem; font-weight: 600; transition: background-color .15s, border-color .15s, transform .15s; cursor: pointer; }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-ghost { background: var(--surface); border: 1px solid var(--line); }
+.btn-ghost:hover { border-color: var(--ink); }
+.soft-shadow { box-shadow: 0 14px 35px -24px rgba(50, 35, 20, .3); }
+.section-kicker { color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.hero-wash { background: radial-gradient(ellipse at 88% 18%, color-mix(in srgb, var(--gold) 20%, transparent), transparent 38%), linear-gradient(120deg, var(--soft), var(--accent-soft)); }
+.product-card-title { font-family: var(--font-mukta), "Mukta", sans-serif; font-weight: 600; letter-spacing: -.02em; }
+.input { width: 100%; border-radius: .9rem; border: 1px solid var(--line); background: var(--bg); padding: .65rem .9rem; }
+.input:focus { border-color: var(--accent); outline: none; }
+
